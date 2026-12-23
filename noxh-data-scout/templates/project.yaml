@@ -1,0 +1,70 @@
+# Mẫu hồ sơ dự án Nhà ở xã hội (NOXH) chuẩn hóa
+slug: "tinh-ten-du-an"
+last_verified: "YYYY-MM-DD"
+
+project:
+  name: "Tên chính thức dự án NOXH"
+  short_name: "Tên gọi phổ biến"
+  province: "Hà Nội / TP.HCM / Bình Dương / Bắc Ninh..."
+  district: "Quận / Huyện"
+  address: "Địa chỉ chi tiết lô đất"
+  status: "Đang xây dựng / Sắp nhận hồ sơ / Đang nhận hồ sơ / Đã bàn giao"
+
+location:
+  lat: 0.0
+  lon: 0.0
+  nearby_anchors:
+    - name: "Tên KCN / Trung tâm / Bệnh viện / Trường học / Ga Metro"
+      category: "kcn | transit | hospital | school | center"
+      distance_km: 0.0
+      note: "Thời gian di chuyển ước tính"
+
+developer:
+  name: "Tên đầy đủ Chủ đầu tư"
+  joint_venture: []
+  track_record:
+    - "Dự án đã hoàn thành 1 (năm bàn giao)"
+    - "Dự án đã hoàn thành 2 (năm bàn giao)"
+  reputation_notes: "Nhận xét trung lập về năng lực, tiến độ, hoặc phản ánh báo chí (nếu có)"
+
+scale:
+  land_area_ha: 0.0
+  blocks: 0
+  floors: "VD: 20 tầng nổi, 2 tầng hầm"
+  total_units: 0
+  social_sale_units: 0
+  social_rent_units: 0
+  commercial_units: 0
+  unit_sizes_m2: "VD: 32 – 70 m²"
+
+pricing:
+  sale_price_vnd_m2: null          # Ghi số nguyên VNĐ/m², VD: 19500000
+  rent_price_vnd_m2_month: null    # VD: 85000
+  price_status: "Tạm tính / Đã được Sở Xây dựng thẩm định"
+  includes_vat_maintenance: "Ghi rõ đã gồm VAT & 2% phí bảo trì chưa"
+  nearby_commercial_price_vnd_m2: null # Giá chung cư thương mại cùng khu vực để so sánh
+  loan_banks:
+    - "Ngân hàng Chính sách xã hội"
+    - "Vietcombank / BIDV / VietinBank / Agribank (nếu thuộc danh mục vay ưu đãi)"
+
+timeline:
+  groundbreaking: "YYYY-MM"
+  current_progress: "Mô tả tiến độ thi công thực tế mới nhất"
+  application_window: "VD: DD/MM/YYYY – DD/MM/YYYY hoặc Chưa công bố"
+  application_address: "Địa chỉ nộp hồ sơ chính thức của CĐT"
+  expected_handover: "Quý X/YYYY"
+
+verdict:
+  pros:
+    - "Điểm mạnh 1"
+    - "Điểm mạnh 2"
+  cons:
+    - "Điểm cần cân nhắc / rủi ro 1"
+    - "Điểm cần cân nhắc / rủi ro 2"
+  best_for: "Nhóm đối tượng phù hợp nhất (VD: công nhân KCN X, gia đình trẻ làm việc khu Y)"
+
+sources:
+  - title: "Tên văn bản Sở Xây dựng / bài báo chính thống"
+    publisher: "Sở Xây dựng / VnExpress / Báo Đầu Tư..."
+    url: "https://..."
+    date: "YYYY-MM-DD"

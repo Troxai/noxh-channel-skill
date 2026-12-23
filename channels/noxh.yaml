@@ -1,0 +1,41 @@
+# Cấu hình kênh chuyên Nhà Ở Xã Hội (NOXH)
+channel:
+  id: noxh-thong-tin
+  name: "Thông Tin Nhà Ở Xã Hội"
+  tagline: "Dữ liệu thật — Pháp lý rõ — Không cò mồi"
+  format: vertical_9_16
+  resolution: "1080x1920"
+  fps: 30
+  target_duration_sec: [180, 240]
+
+positioning:
+  tone: "Trung lập, rõ ràng, dễ hiểu, đứng về phía người mua ở thực"
+  strict_rules:
+    - "Mọi giá bán, điều kiện, lịch nhận hồ sơ phải đối chiếu từ Sở Xây dựng hoặc >= 2 nguồn báo chính thống."
+    - "Tuyệt đối không nhận PR dự án mập mờ pháp lý, không môi giới suất ngoại giao, không cam kết chắc chắn trúng hồ sơ."
+    - "Luôn có disclaimer kiểm tra thông báo mới nhất tại Cổng thông tin Sở Xây dựng địa phương."
+
+content_pillars:
+  - id: project_review
+    name: "Soi dự án NOXH (Vị trí - CĐT - Giá - Tiến độ)"
+    skill: "noxh-project-video"
+    data_skill: "noxh-data-scout"
+  - id: guide_finance
+    name: "Hướng dẫn hồ sơ, điều kiện & bài toán tài chính"
+    skill: "video-ve-tay"
+  - id: area_compare
+    name: "Bản đồ quy hoạch & So sánh các dự án NOXH theo khu vực"
+    skill: "bds-map-video"
+  - id: policy_news
+    name: "Cập nhật chính sách, Luật Nhà ở & gói vay ưu đãi"
+    skill: "social-video"
+
+trusted_sources:
+  - "Cổng thông tin Sở Xây dựng các tỉnh/thành phố"
+  - "Cổng thông tin Bộ Xây dựng (moc.gov.vn)"
+  - "VnExpress"
+  - "Báo Đầu Tư"
+  - "CafeF"
+  - "VnEconomy"
+  - "Tiền Phong"
+  - "Tuổi Trẻ"

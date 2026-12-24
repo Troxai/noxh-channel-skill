@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>Quy trình mua Nhà ở xã hội từ con số 0 (Bản 2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #ddd;
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #1B2A3B;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 20px;
+  }
+  section.page {
+    width: 1080px;
+    height: 1440px;
+    background: #FBF8F1;
+    background-image: radial-gradient(rgba(160, 140, 110, 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+    padding: 44px 48px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Header */
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .page-badge {
+    display: inline-block;
+    background: #1B2A3B;
+    color: #FBF8F1;
+    font-weight: 800;
+    font-size: 22px;
+    padding: 8px 22px;
+    border-radius: 10px 20px 10px 16px;
+    letter-spacing: 0.5px;
+  }
+  .series-tag {
+    font-size: 19px;
+    font-weight: 700;
+    color: #8C5E2A;
+    background: #F7E8C4;
+    padding: 7px 18px;
+    border-radius: 999px;
+    border: 1.5px solid #DFC17B;
+  }
+  .hero-title {
+    text-align: center;
+    font-size: 50px;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #132232;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+  .hero-title.sm { font-size: 42px; }
+  .hero-sub {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+    color: #46586B;
+    margin-bottom: 14px;
+  }
+  .hl {
+    background: linear-gradient(180deg, transparent 55%, #FCE596 55%, #FCE596 92%, transparent 92%);
+    padding: 0 4px;
+  }
+  .hl-red {
+    color: #B8432E;
+    font-weight: 800;
+  }
+  .hl-green {
+    color: #1F6E43;
+    font-weight: 800;
+  }
+  .hl-blue {
+    color: #1B5288;
+    font-weight: 800;
+  }
+  /* Cards & Boxes */
+  .card {
+    background: #FFFFFF;
+    border: 2px solid #2C3E50;
+    border-radius: 22px;
+    padding: 20px 24px;
+    position: relative;
+  }
+  .card.cream { background: #F7F2E7; border-color: #C9B99B; }
+  .card.blue { background: #EDF5FA; border-color: #7FA9C9; }
+  .card.amber { background: #FEF6E4; border-color: #DDB462; }
+  .card.green { background: #EDF7F0; border-color: #7AB88F; }
+  .card.dashed { border-style: dashed; }
+
+  .pill-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #1B2A3B;
+    color: #fff;
+    font-size: 21px;
+    font-weight: 800;
+    padding: 7px 18px 7px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .pill-head.blue { background: #1F5B8C; }
+  .pill-head.amber { background: #B87B14; }
+  .pill-head.green { background: #227345; }
+  .pill-num {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: #FBF8F1;
+    color: #1B2A3B;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 19px;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+
+  .item-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+  .item-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #1B2A3B;
+    margin-top: 9px;
+    flex-shrink: 0;
+  }
+  .dot.blue { background: #1F5B8C; }
+  .dot.amber { background: #C27F12; }
+  .dot.green { background: #227345; }
+  .dot.red { background: #C2452D; }
+
+  .one-line {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1.5px dashed #8B9AA8;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-top: 14px;
+    font-size: 18.5px;
+    line-height: 1.4;
+    color: #223447;
+  }
+  .one-line strong { color: #132232; }
+
+  /* Flow arrows */
+  .flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .flow-step {
+    flex: 1;
+    background: #FFFFFF;
+    border: 2px solid #96A5B3;
+    border-radius: 16px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .flow-step .step-icon { font-size: 28px; margin-bottom: 6px; }
+  .flow-step .step-title { font-size: 18px; font-weight: 800; color: #132232; margin-bottom: 4px; }
+  .flow-step .step-desc { font-size: 15.5px; color: #4A5B6C; line-height: 1.3; }
+  .arrow { font-size: 26px; font-weight: 900; color: #2C3E50; flex-shrink: 0; }
+  .arrow-down { text-align: center; font-size: 26px; font-weight: 900; color: #2C3E50; line-height: 1; margin: 4px 0; }
+
+  /* Bottom summary + warning */
+  .bottom-duo {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .note-paper {
+    background: #F6EBD4;
+    border: 2px solid #D5BE90;
+    border-radius: 16px;
+    padding: 16px 20px;
+    font-size: 19px;
+    line-height: 1.42;
+  }
+  .note-paper .nt-title { font-weight: 800; color: #784F14; margin-bottom: 4px; font-size: 20px; }
+  .warn-box {
+    background: #B85237;
+    color: #FFFBF4;
+    border-radius: 16px;
+    padding: 16px 20px;
+    font-size: 18.5px;
+    line-height: 1.42;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .warn-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: #F4C44E;
+    color: #5C2810;
+    font-size: 28px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 600;
+    color: #6B7785;
+    padding-top: 6px;
+  }
+
+  /* Big stat numbers */
+  .big-num {
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 6px 0;
+  }
+  .mini-card {
+    background: #fff;
+    border: 1.5px solid #D2C7B4;
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .mini-card h4 { font-size: 19px; font-weight: 800; margin-bottom: 5px; }
+  .mini-card p { font-size: 17px; color: #445566; line-height: 1.38; }
+
+  .table-clean {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 19px;
+  }
+  .table-clean th {
+    background: #1B2A3B;
+    color: #fff;
+    text-align: left;
+    padding: 12px 16px;
+    font-weight: 700;
+  }
+  .table-clean th:first-child { border-radius: 12px 0 0 0; }
+  .table-clean th:last-child { border-radius: 0 12px 0 0; }
+  .table-clean td {
+    padding: 12px 16px;
+    border-bottom: 1.5px solid #E2D9C8;
+    background: #fff;
+  }
+  .table-clean tr:last-child td { border-bottom: none; }
+</style>
+</head>
+<body>
+
+<!-- ==================== TRANG 1: TỔNG QUAN ==================== -->
+<section class="page" data-name="01-tong-quan-quy-trinh-noxh-2026">
+  <div>
+    <div class="top-row">
+      <span class="page-badge">Trang 1 / 5 · TỔNG QUAN</span>
+      <span class="series-tag">VBHN 24/VBHN-BXD · Hiệu lực 07/04/2026</span>
+    </div>
+    <h1 class="hero-title">HIỂU RÕ QUY TRÌNH MUA<br><span class="hl">NHÀ Ở XÃ HỘI</span> TỪ CON SỐ 0</h1>
+    <p class="hero-sub">Mua NOXH = Đúng <strong style="color:#1B5288">Điều kiện</strong> × Đủ <strong style="color:#B87B14">Hồ sơ đúng hạn</strong> × Chuẩn <strong style="color:#1F6E43">Tài chính</strong></p>
+  </div>
+
+  <!-- Khối 1 & 2 -->
+  <div class="grid-2">
+    <div class="card blue">
+      <div class="pill-head blue"><span class="pill-num">1</span> Kiểm tra Điều kiện Nhà ở</div>
+      <ul class="item-list">
+        <li><span class="dot blue"></span><span><strong>Chưa đứng tên sổ đỏ</strong> tại tỉnh/thành có dự án (cả vợ và chồng).</span></li>
+        <li><span class="dot blue"></span><span>Hoặc <strong>có nhà nhưng chật:</strong> bình quân <span class="hl-blue">&lt; 15 m² sàn/người</span>.</span></li>
+        <li><span class="dot blue"></span><span>UBND cấp xã xác nhận trong <strong>07 ngày</strong>.</span></li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <div class="pill-head amber"><span class="pill-num">2</span> Kiểm tra Điều kiện Thu nhập</div>
+      <ul class="item-list">
+        <li><span class="dot amber"></span><span>Độc thân: <strong class="hl-red">≤ 25 triệu/tháng</strong>.</span></li>
+        <li><span class="dot amber"></span><span>Độc thân nuôi con &lt; 18 tuổi: <strong class="hl-red">≤ 35 triệu/tháng</strong>.</span></li>
+        <li><span class="dot amber"></span><span>Đã kết hôn (2 vợ chồng): <strong class="hl-red">≤ 50 triệu/tháng</strong>.</span></li>
+        <li><span class="dot amber"></span><span>Tính bình quân thực nhận <strong>12 tháng liền kề</strong>.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Khối 3 & 4 -->
+  <div class="grid-2">
+    <div class="card cream">
+      <div class="pill-head"><span class="pill-num">3</span> Chuẩn bị Hồ sơ &amp; Quy tắc nộp</div>
+      <ul class="item-list">
+        <li><span class="dot"></span><span>Giấy tờ xác nhận chỉ có giá trị <strong>12 tháng</strong> → làm gần ngày mở bán.</span></li>
+        <li><span class="dot"></span><span>Mỗi người chỉ được đăng ký <strong>1 dự án tại 1 thời điểm</strong>.</span></li>
+        <li><span class="dot"></span><span>Hồ sơ đông hơn số căn → <strong>bốc thăm công khai</strong> (có nhóm ưu tiên).</span></li>
+      </ul>
+    </div>
+    <div class="card green">
+      <div class="pill-head green"><span class="pill-num">4</span> Gói vay ưu đãi NHCSXH</div>
+      <ul class="item-list">
+        <li><span class="dot green"></span><span>Hạn mức vay tối đa: <strong class="hl-green">80% giá trị hợp đồng</strong>.</span></li>
+        <li><span class="dot green"></span><span>Lãi suất ưu đãi: <strong class="hl-green">5,4% / năm</strong>.</span></li>
+        <li><span class="dot green"></span><span>Thời hạn vay tối đa: <strong class="hl-green">25 năm</strong> (giảm áp lực trả góp).</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Chuỗi 5 bước -->
+  <div class="card" style="padding: 18px 20px;">
+    <div style="font-size:20px; font-weight:800; margin-bottom:12px; color:#132232;">5. Lộ trình 5 bước từ lúc tìm hiểu đến khi nhận nhà</div>
+    <div class="flow-row">
+      <div class="flow-step" style="background:#EDF5FA; border-color:#7FA9C9;">
+        <div class="step-icon">🏠</div>
+        <div class="step-title">Bước 1</div>
+        <div class="step-desc">Soi điều kiện<br>nhà ở &amp; lương</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-step" style="background:#FEF6E4; border-color:#DDB462;">
+        <div class="step-icon">📢</div>
+        <div class="step-title">Bước 2</div>
+        <div class="step-desc">Canh lịch nhận<br>hồ sơ Sở XD</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-step" style="background:#F7F2E7; border-color:#C9B99B;">
+        <div class="step-icon">📄</div>
+        <div class="step-title">Bước 3</div>
+        <div class="step-desc">Xin xác nhận<br>tại xã / cơ quan</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-step" style="background:#FDEEEB; border-color:#D98C7A;">
+        <div class="step-icon">🎟️</div>
+        <div class="step-title">Bước 4</div>
+        <div class="step-desc">Nộp CĐT &amp;<br>bốc thăm căn</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-step" style="background:#EDF7F0; border-color:#7AB88F;">
+        <div class="step-icon">🏦</div>
+        <div class="step-title">Bước 5</div>
+        <div class="step-desc">Ký HĐ &amp; vay<br>NHCSXH 5,4%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom -->
+  <div class="bottom-duo">
+    <div class="note-paper">
+      <div class="nt-title">💡 Khung tư duy trong 1 câu:</div>
+      Trước khi hỏi <em>"giá bao nhiêu"</em>, hãy tự đối chiếu 2 cửa: <strong>Nhà ở</strong> và <strong>Thu nhập</strong> — rồi canh đúng thông báo chính thức của CĐT để làm hồ sơ.
+    </div>
+    <div class="warn-box">
+      <div class="warn-icon">!</div>
+      <div><strong>Lưu ý:</strong> Không mua "suất ngoại giao", không nộp tiền giữ chỗ ngoài thông báo chính thức của Chủ đầu tư.</div>
+    </div>
+  </div>
+
+  <div class="footer">♡ Kiến thức phổ thông theo VBHN 24/VBHN-BXD · Vuốt sang Trang 2 để xem chi tiết Bước 1 ♡</div>
+</section>
+
+<!-- ==================== TRANG 2: ĐIỀU KIỆN NHÀ Ở ==================== -->
+<section class="page" data-name="02-dieu-kien-nha-o">
+  <div>
+    <div class="top-row">
+      <span class="page-badge">Trang 2 / 5 · BƯỚC 1</span>
+      <span class="series-tag">Điều kiện bắt buộc 1/2</span>
+    </div>
+    <h1 class="hero-title sm">ĐIỀU KIỆN VỀ <span class="hl">NHÀ Ở</span></h1>
+    <p class="hero-sub">Chỉ cần thuộc 1 trong 2 trường hợp dưới đây là bạn vượt qua vòng lọc nhà ở</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card blue" style="padding:26px;">
+      <div class="pill-head blue"><span class="pill-num">A</span> Chưa có nhà ở</div>
+      <div class="big-num hl-blue">0 Sổ đỏ</div>
+      <p style="font-size:20px; line-height:1.45; margin-bottom:14px;">
+        Người đứng đơn <strong>và vợ/chồng</strong> (nếu đã kết hôn) <strong>chưa có tên trên Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất</strong> tại tỉnh/thành phố nơi có dự án NOXH.
+      </p>
+      <div class="mini-card">
+        <h4>🔎 Hiểu đúng phạm vi:</h4>
+        <p>Chỉ xét trong phạm vi <strong>tỉnh/thành có dự án</strong>. Nếu bạn có nhà ở quê (tỉnh khác) nhưng chưa có nhà tại nơi mua NOXH thì vẫn được xét.</p>
+      </div>
+    </div>
+
+    <div class="card amber" style="padding:26px;">
+      <div class="pill-head amber"><span class="pill-num">B</span> Đã có nhà nhưng chật</div>
+      <div class="big-num hl-red">&lt; 15 m²/người</div>
+      <p style="font-size:20px; line-height:1.45; margin-bottom:14px;">
+        Đã có nhà ở thuộc sở hữu của mình nhưng diện tích nhà ở bình quân đầu người <strong>thấp hơn 15 m² sàn/người</strong>.
+      </p>
+      <div class="mini-card">
+        <h4>👨‍👩‍👧‍👦 Cách tính số người:</h4>
+        <p>Tính tổng những người <strong>cùng đăng ký thường trú</strong> tại căn nhà đó gồm: người đứng đơn, vợ/chồng, cha mẹ và con cái.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ví dụ minh họa -->
+  <div class="card cream" style="padding: 24px 28px;">
+    <div style="font-size:22px; font-weight:800; margin-bottom:14px; color:#132232;">🧮 Ví dụ dễ hiểu về diện tích bình quân 15 m²/người</div>
+    <div class="grid-2">
+      <div class="mini-card" style="border-color:#7AB88F; background:#EDF7F0;">
+        <h4 style="color:#1F6E43;">✅ Đủ điều kiện</h4>
+        <p>Nhà 50 m² sàn có <strong>4 người</strong> cùng thường trú (hai vợ chồng + 2 con).<br>→ Bình quân: 50 ÷ 4 = <strong>12,5 m²/người</strong> (&lt; 15 m²).</p>
+      </div>
+      <div class="mini-card" style="border-color:#D98C7A; background:#FDEEEB;">
+        <h4 style="color:#B8432E;">❌ Không đủ điều kiện</h4>
+        <p>Nhà 50 m² sàn chỉ có <strong>3 người</strong> cùng thường trú.<br>→ Bình quân: 50 ÷ 3 = <strong>16,6 m²/người</strong> (≥ 15 m²).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cơ quan xác nhận -->
+  <div class="card" style="padding: 24px 28px;">
+    <div style="font-size:22px; font-weight:800; margin-bottom:14px;">🏛️ Xin xác nhận điều kiện nhà ở tại đâu?</div>
+    <div class="flow-row">
+      <div class="flow-step" style="background:#EDF5FA; border-color:#7FA9C9;">
+        <div class="step-icon">📝</div>
+        <div class="step-title">Kê khai mẫu đơn</div>
+        <div class="step-desc">Theo mẫu quy định của Bộ Xây dựng</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-step" style="background:#FEF6E4; border-color:#DDB462;">
+        <div class="step-icon">🏛️</div>
+        <div class="step-title">Nộp xác nhận</div>
+        <div class="step-desc">UBND cấp xã / Văn phòng ĐKĐĐ theo trường hợp</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-step" style="background:#EDF7F0; border-color:#7AB88F;">
+        <div class="step-icon">⏱️</div>
+        <div class="step-title">Thời hạn: 07 ngày</div>
+        <div class="step-desc">UBND xã xác nhận trong vòng 07 ngày</div>
+      </div>
+    </div>
+    <div class="one-line">
+      <strong>Hiểu nhanh trong 1 câu:</strong> Chưa có tên trên sổ đỏ tại tỉnh có dự án, hoặc có nhà nhưng bình quân dưới 15 m²/người — là bạn đủ điều kiện nhà ở.
+    </div>
+  </div>
+
+  <div class="footer">♡ Kiến thức phổ thông theo VBHN 24/VBHN-BXD · Vuốt sang Trang 3 xem Điều kiện Thu nhập ♡</div>
+</section>
+
+<!-- ==================== TRANG 3: ĐIỀU KIỆN THU NHẬP ==================== -->
+<section class="page" data-name="03-dieu-kien-thu-nhap">
+  <div>
+    <div class="top-row">
+      <span class="page-badge">Trang 3 / 5 · BƯỚC 2</span>
+      <span class="series-tag">Mức trần mới áp dụng từ 07/04/2026</span>
+    </div>
+    <h1 class="hero-title sm">ĐIỀU KIỆN VỀ <span class="hl">THU NHẬP</span></h1>
+    <p class="hero-sub">Áp dụng cho người thu nhập thấp đô thị, công nhân, cán bộ, công chức, viên chức</p>
+  </div>
+
+  <!-- 3 cột mức trần -->
+  <div class="grid-3">
+    <div class="card blue" style="text-align:center; padding:24px 18px;">
+      <div style="font-size:44px; margin-bottom:6px;">👤</div>
+      <div style="font-size:21px; font-weight:800; color:#1B5288;">Độc thân</div>
+      <div class="big-num hl-blue" style="margin:12px 0;">≤ 25 tr</div>
+      <div style="font-size:18px; color:#45586B; font-weight:600;">đồng / tháng</div>
+      <div class="one-line" style="font-size:16.5px; text-align:left;">
+        Tính thu nhập thực nhận bình quân 12 tháng liền kề.
+      </div>
+    </div>
+
+    <div class="card amber" style="text-align:center; padding:24px 18px;">
+      <div style="font-size:44px; margin-bottom:6px;">👩‍👧</div>
+      <div style="font-size:21px; font-weight:800; color:#9E680D;">Độc thân nuôi con</div>
+      <div class="big-num" style="color:#B87B14; margin:12px 0;">≤ 35 tr</div>
+      <div style="font-size:18px; color:#45586B; font-weight:600;">đồng / tháng</div>
+      <div class="one-line" style="font-size:16.5px; text-align:left;">
+        Áp dụng khi đang trực tiếp nuôi con dưới 18 tuổi.
+      </div>
+    </div>
+
+    <div class="card green" style="text-align:center; padding:24px 18px;">
+      <div style="font-size:44px; margin-bottom:6px;">💑</div>
+      <div style="font-size:21px; font-weight:800; color:#1F6E43;">Đã kết hôn</div>
+      <div class="big-num hl-green" style="margin:12px 0;">≤ 50 tr</div>
+      <div style="font-size:18px; color:#45586B; font-weight:600;">tổng 2 vợ chồng / tháng</div>
+      <div class="one-line" style="font-size:16.5px; text-align:left;">
+        Cộng gộp thu nhập thực nhận của cả hai vợ chồng.
+      </div>
+    </div>
+  </div>
+
+  <!-- Cách tính & Ai xác nhận -->
+  <div class="card cream" style="padding: 24px 28px;">
+    <div style="font-size:22px; font-weight:800; margin-bottom:14px;">📌 Ai là người xác nhận thu nhập cho bạn?</div>
+    <div class="grid-2">
+      <div class="mini-card" style="border-color:#7FA9C9;">
+        <h4 style="color:#1B5288;">🏢 Người có hợp đồng lao động</h4>
+        <ul class="item-list" style="margin-top:8px;">
+          <li style="font-size:18px;"><span class="dot blue"></span><span>Tính theo <strong>thu nhập bình quân thực nhận 12 tháng liền kề</strong>.</span></li>
+          <li style="font-size:18px;"><span class="dot blue"></span><span>Do <strong>cơ quan, đơn vị, doanh nghiệp nơi làm việc</strong> ký đóng dấu xác nhận.</span></li>
+        </ul>
+      </div>
+      <div class="mini-card" style="border-color:#DDB462;">
+        <h4 style="color:#9E680D;">🛵 Lao động tự do (không có HĐLĐ)</h4>
+        <ul class="item-list" style="margin-top:8px;">
+          <li style="font-size:18px;"><span class="dot amber"></span><span>Người mua <strong>tự kê khai</strong> mức thu nhập của mình.</span></li>
+          <li style="font-size:18px;"><span class="dot amber"></span><span>Mang ra <strong>Công an cấp xã</strong> nơi thường trú hoặc tạm trú xác nhận trong <strong>07 ngày</strong>.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom -->
+  <div class="bottom-duo">
+    <div class="note-paper">
+      <div class="nt-title">💡 Hiểu nhanh trong 1 câu:</div>
+      Mức trần mới 2026 đã mở rộng đáng kể (<strong>25 / 35 / 50 triệu</strong>) — chỉ cần lấy bảng lương thực nhận 12 tháng gần nhất chia đều để tự kiểm tra.
+    </div>
+    <div class="warn-box">
+      <div class="warn-icon">!</div>
+      <div><strong>Mẹo nhỏ:</strong> Nếu đã kết hôn, tổng 2 vợ chồng tính chung — 1 người trên 25tr nhưng tổng 2 người ≤ 50tr vẫn hợp lệ!</div>
+    </div>
+  </div>
+
+  <div class="footer">♡ Kiến thức phổ thông theo VBHN 24/VBHN-BXD · Vuốt sang Trang 4 xem Quy tắc nộp &amp; Bốc thăm ♡</div>
+</section>
+
+<!-- ==================== TRANG 4: HỒ SƠ, NỘP & BỐC THĂM ==================== -->
+<section class="page" data-name="04-ho-so-va-boc-tham">
+  <div>
+    <div class="top-row">
+      <span class="page-badge">Trang 4 / 5 · BƯỚC 3 &amp; 4</span>
+      <span class="series-tag">Quy tắc bắt buộc khi nộp hồ sơ</span>
+    </div>
+    <h1 class="hero-title sm">CHUẨN BỊ <span class="hl">HỒ SƠ</span> &amp; BỐC THĂM</h1>
+    <p class="hero-sub">3 nguyên tắc quan trọng giúp hồ sơ của bạn hợp lệ ngay từ vòng đầu</p>
+  </div>
+
+  <!-- 3 nguyên tắc -->
+  <div class="card amber" style="padding:22px 26px;">
+    <div class="pill-head amber"><span class="pill-num">1</span> Thời hạn giấy tờ: Đúng 12 tháng</div>
+    <p style="font-size:20px; line-height:1.45;">
+      Giấy tờ chứng minh điều kiện nhà ở và thu nhập chỉ có giá trị trong vòng <strong>12 tháng kể từ ngày xác nhận</strong>.
+      Vì vậy, <strong>không nên làm quá sớm</strong> khi dự án chưa công bố lịch nhận hồ sơ — hãy chuẩn bị sát thời điểm Chủ đầu tư thông báo mở nhận hồ sơ.
+    </p>
+  </div>
+
+  <div class="card blue" style="padding:22px 26px;">
+    <div class="pill-head blue"><span class="pill-num">2</span> Giới hạn đăng ký: 1 người / 1 dự án</div>
+    <p style="font-size:20px; line-height:1.45;">
+      Tại một thời điểm, mỗi hộ gia đình / cá nhân <strong>chỉ được nộp hồ sơ đăng ký mua tại 01 dự án duy nhất</strong>.
+      Hệ thống Sở Xây dựng có kiểm tra chéo danh sách người nộp hồ sơ để tránh trùng lặp.
+    </p>
+  </div>
+
+  <div class="card green" style="padding:22px 26px;">
+    <div class="pill-head green"><span class="pill-num">3</span> Cơ chế Bốc thăm &amp; Nhóm Ưu tiên</div>
+    <p style="font-size:20px; line-height:1.45; margin-bottom:14px;">
+      Nếu số lượng hồ sơ đủ điều kiện <strong>nhiều hơn số căn hộ mở bán</strong>, Chủ đầu tư sẽ tổ chức <strong>bốc thăm công khai</strong> dưới sự giám sát của Sở Xây dựng. Các nhóm sau được xét ưu tiên theo quy định:
+    </p>
+    <div class="grid-4">
+      <div class="mini-card" style="text-align:center; padding:12px 10px;">
+        <div style="font-size:28px; margin-bottom:4px;">🎖️</div>
+        <h4 style="font-size:17px;">Người có công</h4>
+        <p style="font-size:15px;">với cách mạng, thân nhân liệt sĩ</p>
+      </div>
+      <div class="mini-card" style="text-align:center; padding:12px 10px;">
+        <div style="font-size:28px; margin-bottom:4px;">♿</div>
+        <h4 style="font-size:17px;">Người khuyết tật</h4>
+        <p style="font-size:15px;">có giấy xác nhận theo quy định</p>
+      </div>
+      <div class="mini-card" style="text-align:center; padding:12px 10px;">
+        <div style="font-size:28px; margin-bottom:4px;">🏘️</div>
+        <h4 style="font-size:17px;">Tái định cư</h4>
+        <p style="font-size:15px;">thuộc diện di dời, giải tỏa</p>
+      </div>
+      <div class="mini-card" style="text-align:center; padding:12px 10px;">
+        <div style="font-size:28px; margin-bottom:4px;">👩</div>
+        <h4 style="font-size:17px;">Nữ đơn thân</h4>
+        <p style="font-size:15px;">và các đối tượng ưu tiên khác</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-paper">
+    <div class="nt-title">💡 Hiểu nhanh trong 1 câu:</div>
+    Canh đúng thông báo nhận hồ sơ chính thức → xin xác nhận nhà ở &amp; thu nhập (hạn 12 tháng) → nộp trực tiếp cho Chủ đầu tư 01 dự án duy nhất.
+  </div>
+
+  <div class="footer">♡ Kiến thức phổ thông theo VBHN 24/VBHN-BXD · Vuốt sang Trang 5 xem Gói vay ưu đãi &amp; Checklist ♡</div>
+</section>
+
+<!-- ==================== TRANG 5: VAY VỐN & CHECKLIST ==================== -->
+<section class="page" data-name="05-goi-vay-va-checklist">
+  <div>
+    <div class="top-row">
+      <span class="page-badge">Trang 5 / 5 · BƯỚC 5 &amp; TỔNG KẾT</span>
+      <span class="series-tag">Tài chính &amp; Tự đối chiếu</span>
+    </div>
+    <h1 class="hero-title sm">GÓI VAY <span class="hl">ƯU ĐÃI NHCSXH</span> &amp; CHECKLIST</h1>
+    <p class="hero-sub">Đòn bẩy tài chính nhẹ gánh nhất dành riêng cho người mua Nhà ở xã hội</p>
+  </div>
+
+  <!-- 3 chỉ số vay -->
+  <div class="grid-3">
+    <div class="card green" style="text-align:center; padding:20px 16px;">
+      <div style="font-size:19px; font-weight:700; color:#2B4A38;">Hạn mức vay tối đa</div>
+      <div class="big-num hl-green">80%</div>
+      <div style="font-size:17px; color:#4A5B6C;">giá trị hợp đồng mua bán</div>
+    </div>
+    <div class="card blue" style="text-align:center; padding:20px 16px;">
+      <div style="font-size:19px; font-weight:700; color:#1E4566;">Lãi suất ưu đãi</div>
+      <div class="big-num hl-blue">5,4%</div>
+      <div style="font-size:17px; color:#4A5B6C;">một năm tại NHCSXH</div>
+    </div>
+    <div class="card amber" style="text-align:center; padding:20px 16px;">
+      <div style="font-size:19px; font-weight:700; color:#7A5110;">Thời hạn vay tối đa</div>
+      <div class="big-num" style="color:#B87B14;">25 năm</div>
+      <div style="font-size:17px; color:#4A5B6C;">chia nhỏ gốc &amp; lãi mỗi tháng</div>
+    </div>
+  </div>
+
+  <!-- Bảng ví dụ trả góp -->
+  <div class="card cream" style="padding:20px 24px;">
+    <div style="font-size:21px; font-weight:800; margin-bottom:12px;">📊 Minh họa trả góp ước tính (vay 80%, lãi 5,4%/năm, 25 năm)</div>
+    <table class="table-clean">
+      <thead>
+        <tr>
+          <th>Giá trị căn hộ</th>
+          <th>Vốn tự có (20%)</th>
+          <th>Số tiền vay (80%)</th>
+          <th>Trả gốc + lãi tháng đầu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1,0 tỷ đồng</strong></td>
+          <td>200 triệu</td>
+          <td>800 triệu</td>
+          <td><strong class="hl-green">~6,27 triệu / tháng</strong></td>
+        </tr>
+        <tr>
+          <td><strong>1,2 tỷ đồng</strong></td>
+          <td>240 triệu</td>
+          <td>960 triệu</td>
+          <td><strong class="hl-green">~7,52 triệu / tháng</strong></td>
+        </tr>
+        <tr>
+          <td><strong>1,5 tỷ đồng</strong></td>
+          <td>300 triệu</td>
+          <td>1,2 tỷ</td>
+          <td><strong class="hl-green">~9,40 triệu / tháng</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="font-size:15.5px; color:#5C6B7A; margin-top:8px;">* Tính theo dư nợ giảm dần (gốc đều hàng tháng + lãi 5,4%/năm), số tiền trả giảm dần qua các tháng.</div>
+  </div>
+
+  <!-- Checklist 5 bước -->
+  <div class="card" style="padding:20px 24px;">
+    <div style="font-size:21px; font-weight:800; margin-bottom:12px;">✅ Checklist 5 việc cần làm trước khi dự án mở bán</div>
+    <ul class="item-list">
+      <li><span class="dot green"></span><span><strong>1.</strong> Tự kiểm tra điều kiện nhà ở (chưa có sổ đỏ tại tỉnh hoặc &lt; 15 m²/người).</span></li>
+      <li><span class="dot green"></span><span><strong>2.</strong> Tự tính thu nhập thực nhận 12 tháng gần nhất (≤ 25tr / 35tr / 50tr).</span></li>
+      <li><span class="dot green"></span><span><strong>3.</strong> Chuẩn bị sẵn tối thiểu <strong>20% vốn tự có</strong> + chi phí dự phòng.</span></li>
+      <li><span class="dot green"></span><span><strong>4.</strong> Theo dõi Cổng thông tin <strong>Sở Xây dựng</strong> để biết ngày nhận hồ sơ chính thức.</span></li>
+      <li><span class="dot green"></span><span><strong>5.</strong> Khi có thông báo, xin giấy xác nhận (UBND xã / Cơ quan / Công an xã) và nộp trực tiếp cho CĐT.</span></li>
+    </ul>
+  </div>
+
+  <div class="warn-box" style="justify-content:center; text-align:center; padding:14px 20px;">
+    <div>📌 <strong>Lưu ngay bộ 5 ảnh này</strong> để tự đối chiếu hồ sơ — và theo dõi kênh để cập nhật lịch mở bán NOXH chính thức sớm nhất!</div>
+  </div>
+
+  <div class="footer">♡ Kiến thức phổ thông theo VBHN 24/VBHN-BXD (hiệu lực 07/04/2026) · Không phải lời khuyên tài chính ♡</div>
+</section>
+
+</body>
+</html>
